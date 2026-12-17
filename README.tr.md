@@ -1,5 +1,7 @@
 [English](README.md) · [Türkçe](README.tr.md)
 
+<img src="docs/logo.png" alt="" width="96">
+
 # Claude Maskot
 
 Windows ekranının kenarında duran ve Claude Code'un ne yaptığını gösteren hareketli anime maskotu.

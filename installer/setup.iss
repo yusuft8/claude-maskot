@@ -20,6 +20,7 @@ OutputBaseFilename=ClaudeMaskot-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\app\icon.ico
 UninstallDisplayIcon={app}\ClaudeMaskot.exe
 
 [Languages]

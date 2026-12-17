@@ -8,6 +8,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>ClaudeMaskot</AssemblyName>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
     <RootNamespace>ClaudeMaskot</RootNamespace>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>

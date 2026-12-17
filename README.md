@@ -1,5 +1,7 @@
 [English](README.md) · [Türkçe](README.tr.md)
 
+<img src="docs/logo.png" alt="" width="96">
+
 # Claude Maskot
 
 An animated anime mascot that stands at the edge of your Windows screen and shows what Claude Code is doing.
