@@ -1,0 +1,81 @@
+<Window x:Class="ClaudeMaskot.MascotWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClaudeMaskot"
+        Title="Claude Maskot" Width="264" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        FontFamily="Segoe UI" Foreground="{StaticResource Ink}">
+  <Window.Resources>
+    <!-- Thin scroll bar for the chat list. -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="MinWidth" Value="6" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border Background="#5A5752" CornerRadius="3" />
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <StackPanel>
+    <!-- Mascot and its two bars; the bars sit on the side facing the screen. -->
+    <DockPanel x:Name="TopRow" LastChildFill="False">
+      <Image x:Name="Sprite" Width="126" Height="137" DockPanel.Dock="Right" VerticalAlignment="Bottom"
+             Cursor="SizeAll" RenderOptions.BitmapScalingMode="HighQuality"
+             ToolTip="{local:T 'Sürükle: kenarda taşı · Çift tık: ayarlar · Sağ tık: menü', 'Drag: move · Double-click: settings · Right-click: menu'}" />
+      <Border x:Name="BarsCard" DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="4,0,4,6"
+              Background="{StaticResource Card}" CornerRadius="12" Padding="10,8,10,8" Cursor="Hand" ToolTip="{local:T 'Tıkla: limitleri daralt / genişlet', 'Click: fold / unfold the limits'}">
+        <Grid>
+        <StackPanel x:Name="BarsMini" Visibility="Collapsed">
+          <TextBlock x:Name="FiveMini" FontSize="11.5" />
+          <TextBlock x:Name="WeekMini" FontSize="11.5" Margin="0,2,0,0" />
+        </StackPanel>
+        <StackPanel x:Name="BarsFull" Orientation="Horizontal">
+          <StackPanel x:Name="FiveBox" Width="50" Margin="0,0,6,0">
+            <TextBlock x:Name="FivePct" Text="–" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <Border Width="12" Height="78" Margin="0,4" CornerRadius="6" Background="{StaticResource Track}">
+              <Border x:Name="FiveFill" VerticalAlignment="Bottom" CornerRadius="6" Height="0" />
+            </Border>
+            <TextBlock Text="{local:T '5 saat', '5 hours'}" FontSize="10" Foreground="{StaticResource Dim}" HorizontalAlignment="Center" />
+            <TextBlock x:Name="FiveReset" FontSize="9.5" Foreground="{StaticResource Dim}" HorizontalAlignment="Center" />
+          </StackPanel>
+          <StackPanel x:Name="WeekBox" Width="50">
+            <TextBlock x:Name="WeekPct" Text="–" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <Border Width="12" Height="78" Margin="0,4" CornerRadius="6" Background="{StaticResource Track}">
+              <Border x:Name="WeekFill" VerticalAlignment="Bottom" CornerRadius="6" Height="0" />
+            </Border>
+            <TextBlock Text="{local:T 'Hafta', 'Week'}" FontSize="10" Foreground="{StaticResource Dim}" HorizontalAlignment="Center" />
+            <TextBlock x:Name="WeekReset" FontSize="9.5" Foreground="{StaticResource Dim}" HorizontalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+        </Grid>
+      </Border>
+    </DockPanel>
+
+    <!-- Running chats; a click opens the chat in the Claude app. -->
+    <Border Background="{StaticResource Card}" CornerRadius="12" Padding="6,8,6,6">
+      <StackPanel>
+        <DockPanel x:Name="ChatHeaderBar" Background="Transparent" Cursor="Hand" Margin="8,0,6,4" ToolTip="{local:T 'Tıkla: sohbetleri daralt / genişlet', 'Click: fold / unfold the chats'}">
+          <TextBlock x:Name="ChatChevron" DockPanel.Dock="Right" Text="▾" FontSize="11" Foreground="{StaticResource Dim}" />
+          <TextBlock x:Name="ChatHeader" Text="{local:T 'Sohbetler', 'Chats'}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Dim}" />
+        </DockPanel>
+        <ScrollViewer x:Name="ChatScroll" MaxHeight="232" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="ChatList" />
+        </ScrollViewer>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</Window>

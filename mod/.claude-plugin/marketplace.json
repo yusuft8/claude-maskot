@@ -1,0 +1,12 @@
+{
+  "name": "claude-maskot",
+  "owner": { "name": "Claude Maskot" },
+  "description": "Masaüstü maskotuna Claude'un 5 saatlik ve haftalık limitlerini taşıyan köprü.",
+  "plugins": [
+    {
+      "name": "maskot-kopru",
+      "source": "./plugin",
+      "description": "Her oturumda 5 saatlik ve haftalık limit yüzdelerini ~/.claude/maskot-usage.json dosyasına yazar."
+    }
+  ]
+}

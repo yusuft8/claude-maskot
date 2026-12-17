@@ -1,0 +1,64 @@
+<Window x:Class="ClaudeMaskot.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ClaudeMaskot"
+        Title="{local:T 'Claude Maskot · Ayarlar', 'Claude Maskot · Settings'}" Width="860" Height="600" MinWidth="680" MinHeight="460"
+        WindowStartupLocation="CenterScreen" Background="#1A1917"
+        FontFamily="Segoe UI" Foreground="{StaticResource Ink}">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="210" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,18,14,14">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,0,22">
+          <Image x:Name="Avatar" Width="36" Height="39" RenderOptions.BitmapScalingMode="HighQuality" />
+          <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="Claude Maskot" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="{local:T 'Ayarlar', 'Settings'}" FontSize="11.5" Foreground="{StaticResource Dim}" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <RadioButton x:Name="NavPets" Style="{StaticResource Nav}" GroupName="nav" IsChecked="True" Content="{local:T 'Maskotlar', 'Mascots'}" />
+          <RadioButton x:Name="NavDone" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Görev bitince sesi', 'Task finished sound'}" />
+          <RadioButton x:Name="NavAsk" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Soru / seçim sesi', 'Question sound'}" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+          <TextBlock Text="{local:T 'Ses düzeyi', 'Volume'}" FontSize="11.5" Foreground="{StaticResource Dim}" Margin="4,0,0,6" />
+          <Slider x:Name="Volume" Minimum="0" Maximum="1" SmallChange="0.05" LargeChange="0.1" Margin="0,0,0,4" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <DockPanel Grid.Column="1" Margin="28,22,28,20">
+      <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+        <TextBlock x:Name="PageTitle" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock x:Name="PageHint" FontSize="12.5" Foreground="{StaticResource Dim}" Margin="0,4,0,0" TextWrapping="Wrap" />
+        <!-- Look of the mascot on screen: size and which parts are folded. -->
+        <Border x:Name="ViewPanel" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                CornerRadius="10" Padding="16,12" Margin="0,14,0,0">
+          <StackPanel>
+            <DockPanel>
+              <TextBlock Text="{local:T 'Maskot boyu', 'Mascot size'}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" Width="110" />
+              <TextBlock x:Name="SizeValue" DockPanel.Dock="Right" FontSize="12.5" Foreground="{StaticResource Dim}" Width="44" TextAlignment="Right" VerticalAlignment="Center" />
+              <Slider x:Name="SizeSlider" Minimum="0.4" Maximum="1.2" SmallChange="0.02" LargeChange="0.1" VerticalAlignment="Center" Margin="8,0" />
+            </DockPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+              <CheckBox x:Name="FoldChats" Content="{local:T 'Sohbet listesini daralt', 'Fold the chat list'}" Foreground="{StaticResource Ink}" FontSize="12.5" Margin="0,0,22,0" />
+              <CheckBox x:Name="FoldBars" Content="{local:T 'Limit barlarını daralt', 'Fold the limit bars'}" Foreground="{StaticResource Ink}" FontSize="12.5" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel x:Name="SoundActions" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,14,0,0">
+        <Button x:Name="PickFile" Style="{StaticResource Btn}" Content="{local:T 'Bilgisayardan ses seç…', 'Choose a file…'}" />
+        <Button x:Name="TryIt" Style="{StaticResource AccentBtn}" Content="{local:T '▶  Maskotla dene', '▶  Try with mascot'}" Margin="10,0,0,0" />
+      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <WrapPanel x:Name="Items" />
+      </ScrollViewer>
+    </DockPanel>
+  </Grid>
+</Window>
