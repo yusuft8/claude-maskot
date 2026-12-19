@@ -1,0 +1,5 @@
+{
+  "name": "perch-limits",
+  "version": "0.1.0",
+  "description": "Her oturumda 5 saatlik ve haftalık limit yüzdelerini ~/.claude/perch-usage.json dosyasına yazar."
+}

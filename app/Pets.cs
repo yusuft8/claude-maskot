@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public sealed record Pet(string Slug, string Name, string SheetPath);
 

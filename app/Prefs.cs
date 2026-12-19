@@ -1,15 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 // Saved choices: character, the two sounds, volume and where the mascot sits.
 public sealed class Prefs
 {
-    public static readonly string Folder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude", "maskot");
+    static readonly string ClaudeFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
+    // Before the app was called Perch its settings and sound packs lived in ~/.claude/maskot.
+    static readonly string OldFolder = Path.Combine(ClaudeFolder, "maskot");
+    public static readonly string Folder = PickFolder();
     static readonly string FilePath = Path.Combine(Folder, "prefs.json");
 
     public string Pet { get; set; } = "cha-hae-in";
@@ -29,14 +32,51 @@ public sealed class Prefs
     public bool BarsCollapsed { get; set; }
     public double? Top { get; set; }
 
+    // Moves the old folder over once; if that fails, keeps reading the old one so nothing is lost.
+    static string PickFolder()
+    {
+        string folder = Path.Combine(ClaudeFolder, "perch");
+        if (Directory.Exists(folder) || !Directory.Exists(OldFolder)) return folder;
+        try
+        {
+            Directory.Move(OldFolder, folder);
+            return folder;
+        }
+        catch (Exception) { return OldFolder; }
+    }
+
     public static Prefs Load()
     {
         try
         {
-            if (File.Exists(FilePath)) return JsonSerializer.Deserialize<Prefs>(File.ReadAllText(FilePath)) ?? new Prefs();
+            if (File.Exists(FilePath))
+            {
+                var prefs = JsonSerializer.Deserialize<Prefs>(File.ReadAllText(FilePath)) ?? new Prefs();
+                if (prefs.MoveOldPaths()) prefs.Save();
+                return prefs;
+            }
         }
         catch (Exception) { }
         return new Prefs();
+    }
+
+    // Chosen and starred sounds from sound packs are kept as full paths: point them into the moved folder.
+    bool MoveOldPaths()
+    {
+        if (Folder == OldFolder) return false;
+        string old = OldFolder + Path.DirectorySeparatorChar;
+        bool changed = false;
+        string Move(string path)
+        {
+            if (!path.StartsWith(old, StringComparison.OrdinalIgnoreCase)) return path;
+            changed = true;
+            return Path.Combine(Folder, path[old.Length..]);
+        }
+        DoneSound = Move(DoneSound);
+        QuestionSound = Move(QuestionSound);
+        CustomSounds = CustomSounds.Select(Move).ToList();
+        FavoriteSounds = FavoriteSounds.Select(Move).ToList();
+        return changed;
     }
 
     public void Save()

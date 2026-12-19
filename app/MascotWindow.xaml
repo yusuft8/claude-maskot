@@ -1,8 +1,8 @@
-<Window x:Class="ClaudeMaskot.MascotWindow"
+<Window x:Class="Perch.MascotWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:ClaudeMaskot"
-        Title="Claude Maskot" Width="264" SizeToContent="Height"
+        xmlns:local="clr-namespace:Perch"
+        Title="Perch" Width="264" SizeToContent="Height"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
         FontFamily="Segoe UI" Foreground="{StaticResource Ink}">

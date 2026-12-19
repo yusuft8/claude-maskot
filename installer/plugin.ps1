@@ -1,4 +1,5 @@
-﻿# Adds or removes the maskot-kopru plugin, which feeds the two limit bars.
+﻿# Adds or removes Perch's two Claude Code plugins: perch-limits, which feeds the two
+# limit bars, and perch-theme, which gives Claude Code sessions the theme picked in the settings.
 # Run by the installer; by hand: powershell -ExecutionPolicy Bypass -File plugin.ps1 install
 param(
     [Parameter(Mandatory = $true)][ValidateSet('install', 'uninstall')][string]$Action,
@@ -19,13 +20,28 @@ if (-not $claude) {
 }
 if (-not $claude) { Write-Output 'Claude Code was not found.'; exit 2 }
 
+# Before the rename to Perch the plugins were maskot-kopru and maskot-tema in the
+# claude-maskot marketplace. Take them out so the old and new ones never both run.
+function Remove-OldPlugins {
+    & $claude plugin uninstall 'maskot-tema@claude-maskot' --scope user 2>$null | Out-Null
+    & $claude plugin uninstall 'maskot-kopru@claude-maskot' --scope user 2>$null | Out-Null
+    & $claude plugin marketplace remove claude-maskot 2>$null | Out-Null
+}
+
 if ($Action -eq 'install') {
+    Remove-OldPlugins
     & $claude plugin marketplace add $ModPath
     if ($LASTEXITCODE -ne 0) { exit 1 }
-    & $claude plugin install 'maskot-kopru@claude-maskot' --scope user
+    # The marketplace may already be there from an earlier version: read it again.
+    & $claude plugin marketplace update perch
+    & $claude plugin install 'perch-limits@perch' --scope user
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+    & $claude plugin install 'perch-theme@perch' --scope user
     if ($LASTEXITCODE -ne 0) { exit 1 }
 } else {
-    & $claude plugin uninstall 'maskot-kopru@claude-maskot' --scope user
-    & $claude plugin marketplace remove claude-maskot
+    & $claude plugin uninstall 'perch-theme@perch' --scope user
+    & $claude plugin uninstall 'perch-limits@perch' --scope user
+    & $claude plugin marketplace remove perch
+    Remove-OldPlugins
 }
 exit 0

@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Windows.Markup;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 // Turkish on a Turkish Windows, English everywhere else.
 public static class L

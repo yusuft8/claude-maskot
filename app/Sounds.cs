@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Windows.Media;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public static class Sounds
 {

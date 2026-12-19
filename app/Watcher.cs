@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public sealed record ChatSession(string Id, string Name, string Status, string? WaitingFor, string? DesktopId, long UpdatedAt)
 {
@@ -17,12 +17,12 @@ public sealed record ChatSession(string Id, string Name, string Status, string? 
 public sealed record Limit(double Percent, DateTimeOffset? ResetsAt);
 
 // Reads what Claude Code itself writes: ~/.claude/sessions/<pid>.json for every live
-// session (status busy / idle / waiting), and the bridge mod's ~/.claude/maskot-usage.json.
+// session (status busy / idle / waiting), and the perch-limits plugin's ~/.claude/perch-usage.json.
 public sealed class Watcher
 {
     static readonly string ClaudeFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
     static readonly string SessionsFolder = Path.Combine(ClaudeFolder, "sessions");
-    static readonly string UsageFile = Path.Combine(ClaudeFolder, "maskot-usage.json");
+    static readonly string UsageFile = Path.Combine(ClaudeFolder, "perch-usage.json");
 
     readonly Dictionary<string, string> lastStatus = new();
     bool primed;

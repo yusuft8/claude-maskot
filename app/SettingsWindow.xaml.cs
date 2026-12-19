@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public partial class SettingsWindow : Window
 {
@@ -29,6 +29,7 @@ public partial class SettingsWindow : Window
         NavDone.Checked += (_, _) => ShowPage("done");
         NavAsk.Checked += (_, _) => ShowPage("ask");
         NavPacks.Checked += (_, _) => ShowPage("packs");
+        NavTheme.Checked += (_, _) => ShowPage("theme");
         PackFilter.TextChanged += (_, _) => { if (page == "packs") ShowPacks(); };
         PickFile.Click += (_, _) => PickSoundFile();
         TryIt.Click += (_, _) => { if (page == "done") App.Mascot?.Celebrate(); else App.Mascot?.AskPreview(); };
@@ -73,6 +74,17 @@ public partial class SettingsWindow : Window
             var wrap = new WrapPanel();
             foreach (var p in pets) wrap.Children.Add(PetCard(p));
             Items.Children.Add(wrap);
+            return;
+        }
+        if (which == "theme")
+        {
+            PageTitle.Text = L.T("Claude teması", "Claude theme");
+            PageHint.Text = L.T("Claude masaüstü uygulamasının Code sekmesindeki oturumların renklerini ve arka planını değiştirir. Açık oturumlara birkaç saniye içinde, yenilere açılışta uygulanır. Sohbet sekmesinde ve terminalde görünmez.",
+                "Changes the colors and backdrop of Claude Code sessions in the Code tab of the Claude desktop app. Open sessions pick it up within a few seconds, new ones as they start. The Chat tab and the terminal show no theme.");
+            var themes = new WrapPanel();
+            string chosen = ClaudeTheme.Current();
+            foreach (var look in ClaudeTheme.All) themes.Children.Add(ThemeCard(look, chosen));
+            Items.Children.Add(themes);
             return;
         }
         if (which == "packs")
@@ -321,6 +333,39 @@ public partial class SettingsWindow : Window
             App.Mascot?.SetPet(p.Slug);
             Avatar.Source = Pets.Portrait(p);
         };
+        return card;
+    }
+
+    UIElement ThemeCard(ClaudeTheme.Look look, string current)
+    {
+        Brush Paint(string hex) => (Brush)new BrushConverter().ConvertFromString(hex)!;
+        var swatch = new Grid { Width = 150, Height = 84 };
+        swatch.Children.Add(new Border { Background = Paint(look.Page), CornerRadius = new CornerRadius(8) });
+        swatch.Children.Add(new Border
+        {
+            Background = Paint(look.Card), CornerRadius = new CornerRadius(6), Margin = new Thickness(14, 14, 40, 30),
+        });
+        swatch.Children.Add(new Border
+        {
+            Background = Paint(look.Accent), CornerRadius = new CornerRadius(6), Width = 26, Height = 26,
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 10, 10),
+        });
+        string name = L.T(look.Turkish, look.English);
+        var body = new StackPanel { Width = 150 };
+        body.Children.Add(swatch);
+        body.Children.Add(new TextBlock { Text = name, FontSize = 12.5, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 0) });
+        body.Children.Add(new TextBlock
+        {
+            Text = look.Slug == "" ? L.T("Tema yok", "No theme") : look.DarkOnly ? L.T("Yalnızca koyu, hareketli arka plan", "Dark only, moving backdrop") : L.T("Açık ve koyu, hareketli arka plan", "Light and dark, moving backdrop"),
+            FontSize = 11.5, Foreground = (Brush)FindResource("Dim"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0),
+        });
+        var card = new RadioButton
+        {
+            Style = (Style)FindResource("Pick"), GroupName = "theme", Content = body, Padding = new Thickness(8),
+            Margin = new Thickness(0, 0, 12, 12), IsChecked = look.Slug == current, ToolTip = name,
+        };
+        System.Windows.Automation.AutomationProperties.SetName(card, name);
+        card.Checked += (_, _) => ClaudeTheme.Set(look.Slug);
         return card;
     }
 

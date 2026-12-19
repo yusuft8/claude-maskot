@@ -8,14 +8,14 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public sealed record PackSound(string Path, string Label, string Category);
 public sealed record InstalledPack(string Name, string Title, List<PackSound> Sounds);
 public sealed record RegistryPack(string Name, string Title, string Description, string Language, string License, string Trust,
     int Count, string Repo, string Ref, string SubPath, string ManifestSha, string[] Tags);
 
-// Sound packs from the peon-ping registry (openpeon.json packs), kept in ~/.claude/maskot/sesler/<pack>/
+// Sound packs from the peon-ping registry (openpeon.json packs), kept in ~/.claude/perch/sesler/<pack>/
 // with their manifest beside the sound files.
 public static class SoundPacks
 {

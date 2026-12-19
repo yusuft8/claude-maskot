@@ -1,8 +1,8 @@
-<Window x:Class="ClaudeMaskot.SettingsWindow"
+<Window x:Class="Perch.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:ClaudeMaskot"
-        Title="{local:T 'Claude Maskot · Ayarlar', 'Claude Maskot · Settings'}" Width="860" Height="600" MinWidth="680" MinHeight="460"
+        xmlns:local="clr-namespace:Perch"
+        Title="{local:T 'Perch · Ayarlar', 'Perch · Settings'}" Width="860" Height="600" MinWidth="680" MinHeight="460"
         WindowStartupLocation="CenterScreen" Background="#1A1917"
         FontFamily="Segoe UI" Foreground="{StaticResource Ink}">
   <Grid>
@@ -16,7 +16,7 @@
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,0,22">
           <Image x:Name="Avatar" Width="36" Height="39" RenderOptions.BitmapScalingMode="HighQuality" />
           <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
-            <TextBlock Text="Claude Maskot" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="Perch" FontSize="15" FontWeight="SemiBold" />
             <TextBlock Text="{local:T 'Ayarlar', 'Settings'}" FontSize="11.5" Foreground="{StaticResource Dim}" />
           </StackPanel>
         </StackPanel>
@@ -25,6 +25,7 @@
           <RadioButton x:Name="NavDone" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Görev bitince sesi', 'Task finished sound'}" />
           <RadioButton x:Name="NavAsk" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Soru / seçim sesi', 'Question sound'}" />
           <RadioButton x:Name="NavPacks" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Ses paketleri', 'Sound packs'}" />
+          <RadioButton x:Name="NavTheme" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Claude teması', 'Claude theme'}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
           <TextBlock Text="{local:T 'Ses düzeyi', 'Volume'}" FontSize="11.5" Foreground="{StaticResource Dim}" Margin="4,0,0,6" />

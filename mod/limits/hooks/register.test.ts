@@ -18,7 +18,7 @@ test('a measure writes both limits for the desktop mascot', async ($, on) => {
   } as never)
 
   expect(writes.length).toBe(1)
-  expect(writes[0]?.path.replace(/\\/g, '/')).toBe('C:/Users/u/.claude/maskot-usage.json')
+  expect(writes[0]?.path.replace(/\\/g, '/')).toBe('C:/Users/u/.claude/perch-usage.json')
   const body = JSON.parse(writes[0]?.text ?? "")
   expect(body.five_hour).toEqual({ percent: 42.5, resetsAt: '2026-12-18T01:00:00Z' })
   expect(body.seven_day).toEqual({ percent: 12, resetsAt: null })

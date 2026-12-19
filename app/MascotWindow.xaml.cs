@@ -9,7 +9,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public partial class MascotWindow : Window
 {
@@ -216,7 +216,7 @@ public partial class MascotWindow : Window
     static void OpenChat(ChatSession s)
     {
         try { Process.Start(new ProcessStartInfo(s.DeepLink) { UseShellExecute = true }); }
-        catch (Exception ex) { MessageBox.Show(L.T("Sohbet açılamadı: ", "Could not open the chat: ") + ex.Message, "Claude Maskot"); }
+        catch (Exception ex) { MessageBox.Show(L.T("Sohbet açılamadı: ", "Could not open the chat: ") + ex.Message, "Perch"); }
     }
 
     // ---- Docking to a screen edge -------------------------------------------------

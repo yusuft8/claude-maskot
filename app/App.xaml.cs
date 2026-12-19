@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using Forms = System.Windows.Forms;
 
-namespace ClaudeMaskot;
+namespace Perch;
 
 public partial class App : Application
 {
@@ -21,14 +21,14 @@ public partial class App : Application
     {
         base.OnStartup(e);
         // One mascot at a time.
-        instance = new Mutex(true, @"Local\ClaudeMaskot-v2", out bool first);
+        instance = new Mutex(true, @"Local\Perch-v1", out bool first);
         if (!first) { Shutdown(); return; }
 
         Prefs = Prefs.Load();
         var pets = Pets.All();
         if (pets.Count == 0)
         {
-            MessageBox.Show(L.T("pets klasörü bulunamadı: ", "Mascot folder not found: ") + Pets.Folder, "Claude Maskot");
+            MessageBox.Show(L.T("pets klasörü bulunamadı: ", "Mascot folder not found: ") + Pets.Folder, "Perch");
             Shutdown();
             return;
         }
@@ -40,7 +40,7 @@ public partial class App : Application
 
     void CreateTray(System.Collections.Generic.List<Pet> pets)
     {
-        tray = new Forms.NotifyIcon { Text = "Claude Maskot", Visible = true, Icon = TrayIcon(pets) };
+        tray = new Forms.NotifyIcon { Text = "Perch", Visible = true, Icon = TrayIcon(pets) };
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add(L.T("Ayarlar", "Settings"), null, (_, _) => OpenSettings());
         menu.Items.Add(L.T("Maskotu göster / gizle", "Show / hide mascot"), null, (_, _) => Mascot?.ToggleVisible());
