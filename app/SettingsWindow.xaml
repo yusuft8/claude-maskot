@@ -24,6 +24,7 @@
           <RadioButton x:Name="NavPets" Style="{StaticResource Nav}" GroupName="nav" IsChecked="True" Content="{local:T 'Maskotlar', 'Mascots'}" />
           <RadioButton x:Name="NavDone" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Görev bitince sesi', 'Task finished sound'}" />
           <RadioButton x:Name="NavAsk" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Soru / seçim sesi', 'Question sound'}" />
+          <RadioButton x:Name="NavPacks" Style="{StaticResource Nav}" GroupName="nav" Content="{local:T 'Ses paketleri', 'Sound packs'}" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
           <TextBlock Text="{local:T 'Ses düzeyi', 'Volume'}" FontSize="11.5" Foreground="{StaticResource Dim}" Margin="4,0,0,6" />
@@ -51,13 +52,19 @@
             </StackPanel>
           </StackPanel>
         </Border>
+        <!-- Search over the sound pack registry. -->
+        <DockPanel x:Name="PackBar" Margin="0,14,0,0">
+          <TextBlock x:Name="PackStatus" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="12,0,0,0" />
+          <TextBox x:Name="PackFilter" FontSize="13" Padding="10,7" Background="{StaticResource Panel}" Foreground="{StaticResource Ink}"
+                   BorderBrush="{StaticResource Line}" CaretBrush="{StaticResource Ink}" ToolTip="{local:T 'Ada, dile ya da etikete göre ara: anime, japanese, gaming…', 'Search by name, language or tag: anime, japanese, gaming…'}" />
+        </DockPanel>
       </StackPanel>
       <StackPanel x:Name="SoundActions" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,14,0,0">
         <Button x:Name="PickFile" Style="{StaticResource Btn}" Content="{local:T 'Bilgisayardan ses seç…', 'Choose a file…'}" />
         <Button x:Name="TryIt" Style="{StaticResource AccentBtn}" Content="{local:T '▶  Maskotla dene', '▶  Try with mascot'}" Margin="10,0,0,0" />
       </StackPanel>
       <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <WrapPanel x:Name="Items" />
+        <StackPanel x:Name="Items" />
       </ScrollViewer>
     </DockPanel>
   </Grid>

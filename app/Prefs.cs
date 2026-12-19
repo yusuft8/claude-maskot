@@ -18,6 +18,10 @@ public sealed class Prefs
     public string QuestionSound { get; set; } = Path.Combine(Sounds.MediaFolder, "Windows Notify System Generic.wav");
     public double Volume { get; set; } = 0.8;
     public List<string> CustomSounds { get; set; } = new();
+    // Order of the cards on the sound pages: "own" for your sounds, then sound pack names.
+    public List<string> SoundCardOrder { get; set; } = new();
+    // Sounds starred on the sound pages, from any pack, in the order they were starred.
+    public List<string> FavoriteSounds { get; set; } = new();
     public string Edge { get; set; } = "right";
     // Mascot size as a share of the 192x208 sprite cell.
     public double Scale { get; set; } = 0.66;

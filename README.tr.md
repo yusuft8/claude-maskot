@@ -23,13 +23,13 @@ Kurulum dosyası imzalı olmadığı için Windows "Windows bilgisayarınızı k
 - **Maskot:** Claude çalışırken düşünür, seni beklerken bekler, görev bitince kutlar. 22 karakter var, boyunu ayarlayabilirsin.
 - **Limitler:** 5 saatlik ve haftalık limitin için iki bar ve sıfırlanma saatleri.
 - **Sohbetler:** Açık oturumları ve durumlarını listeler. Tıkladığın sohbet Claude masaüstü uygulamasında açılır. Terminal oturumları listede görünür ama buradan açılamaz.
-- **Sesler:** Biri görev bitince, biri soru ya da izin isteği gelince çalar. Windows seslerini ya da kendi wav veya mp3 dosyanı kullanabilirsin.
+- **Sesler:** Biri görev bitince, biri soru ya da izin isteği gelince çalar. Kendi wav veya mp3 dosyanı kullanabilir ya da **Ses paketleri** bölümünden [peon-ping](https://github.com/PeonPing/peon-ping) listesindeki paketleri ekleyebilirsin. Her paket bir karttır: açabilir, sürükleyip sırasını değiştirebilir, seslerini favorilere ekleyebilirsin. Paketleri başkaları yapıyor, seslerini paylaşmadan önce paketin lisansına bak.
 
 Taşımak için maskotu sürükle, ayarlar için çift tıkla, menü için sağ tıkla. Limitlere ya da sohbet başlığına tıklayınca o bölüm daralır. Uygulama Türkçe Windows'ta Türkçe, diğerlerinde İngilizce açılır.
 
 ## Gizlilik
 
-Uygulama internete bağlanmaz. Claude Code'un `~/.claude/sessions` klasöründe tuttuğu oturum dosyalarını okur. `maskot-kopru` adlı küçük bir eklenti limit yüzdelerini `~/.claude/maskot-usage.json` dosyasına yazar. Ayarların `~/.claude/maskot` klasöründe durur.
+Uygulama yalnızca **Ses paketleri** bölümünü açınca internete bağlanır: paket listesini `peonping.github.io` adresinden alır, eklediğin paketleri GitHub'dan indirir ve her birini listeye göre doğrular. Bunun dışında Claude Code'un `~/.claude/sessions` klasöründe tuttuğu oturum dosyalarını okur. `maskot-kopru` adlı küçük bir eklenti limit yüzdelerini `~/.claude/maskot-usage.json` dosyasına yazar. Ayarların `~/.claude/maskot` klasöründe durur.
 
 Bu oturum dosyaları belgelenmiş bir arayüz değil. Bir Claude Code güncellemesi, bu uygulama da güncellenene kadar sohbet listesini bozabilir.
 

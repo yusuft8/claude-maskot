@@ -23,13 +23,13 @@ The installer is not code-signed, so Windows may say "Windows protected your PC"
 - **Mascot:** thinks while Claude works, waits when Claude needs you, celebrates when a task ends. There are 22 characters, and you can set the size.
 - **Limits:** two bars for your 5-hour and weekly limits, with the time each one resets.
 - **Chats:** lists your open sessions and their state. Click one to open it in the Claude desktop app. Terminal sessions are listed but cannot be opened from here.
-- **Sounds:** one for a finished task and one for a question or permission request. Use a Windows sound or your own wav or mp3.
+- **Sounds:** one for a finished task and one for a question or permission request. Use your own wav or mp3, or add sound packs from the [peon-ping](https://github.com/PeonPing/peon-ping) registry under **Sound packs**. Each pack is a card you can open, drag into a new order and star sounds from. Packs are made by others: check each pack's license before you share its sounds.
 
 Drag the mascot to move it, double-click it for settings, right-click it for the menu. Click the limits or the chat header to fold them. The app is in Turkish on a Turkish Windows and in English everywhere else.
 
 ## Privacy
 
-The app makes no network requests. It reads the session files Claude Code keeps in `~/.claude/sessions`. A small plugin, `maskot-kopru`, writes your limit percentages to `~/.claude/maskot-usage.json`. Your settings are in `~/.claude/maskot`.
+The app goes online only when you open **Sound packs**: it loads the pack list from `peonping.github.io` and downloads the packs you add from GitHub, checking each against the list. Otherwise it reads the session files Claude Code keeps in `~/.claude/sessions`. A small plugin, `maskot-kopru`, writes your limit percentages to `~/.claude/maskot-usage.json`. Your settings are in `~/.claude/maskot`.
 
 Those session files are not a documented interface, so a Claude Code update can break the chat list until this app is updated.
 
